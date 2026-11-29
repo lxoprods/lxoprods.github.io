@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Cartes cadeaux La Capsule Studio – logo">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=20261129">
 </head>
 <body class="gifts-page">
 
@@ -251,20 +251,24 @@
 <div class="cart-overlay" id="cartOverlay" hidden></div>
 <aside class="cart-drawer" id="cartDrawer" aria-label="Panier" aria-hidden="true">
   <div class="cart-head">
-    <h2>VOTRE <span>PANIER</span></h2>
-    <button type="button" class="cart-close" id="cartClose" aria-label="Fermer le panier">✕</button>
+    <div>
+      <p class="cart-kicker">Cartes cadeaux</p>
+      <h2>VOTRE PANIER</h2>
+      <p class="cart-sub" id="cartSub"></p>
+    </div>
+    <button type="button" class="cart-close" id="cartClose" aria-label="Fermer le panier"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
   </div>
   <div class="cart-items" id="cartItems"></div>
-  <div class="cart-empty" id="cartEmpty">Votre panier est vide.</div>
+  <div class="cart-empty" id="cartEmpty"><img src="/images/logo-3d.jpg" alt="">Votre panier est vide.</div>
   <div class="cart-foot" id="cartFoot">
     <div class="cart-total"><span>Total</span><b id="cartTotal">0 €</b></div>
     <button type="button" class="cart-pay" id="cartPay">Payer</button>
-    <p class="cart-safe">Paiement sécurisé par Stripe · Cartes valables 1 an</p>
+    <p class="cart-safe"><svg width="11" height="12" viewBox="0 0 11 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="5" width="9" height="6.5" rx="1"/><path d="M3 5V3.5a2.5 2.5 0 015 0V5"/></svg>Paiement sécurisé par Stripe</p>
     <p class="cart-error" id="cartError" hidden></p>
   </div>
 </aside>
 
 
-<script src="/cartes.js"></script>
+<script src="/cartes.js?v=20261129"></script>
 </body>
 </html>
