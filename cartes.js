@@ -31,24 +31,29 @@ function closeCart() {
   cartOverlay.classList.remove('show'); cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('cart-lock'); setTimeout(function () { cartOverlay.hidden = true; }, 350);
 }
+function miniCard() {
+  return '<div class="cart-mini"><img src="/images/logo-3d.jpg" alt=""></div>';
+}
 function renderCart() {
   var ids = Object.keys(CARTES).filter(function (k) { return panier[k] > 0; });
   var count = ids.reduce(function (t, k) { return t + panier[k]; }, 0);
   var total = ids.reduce(function (t, k) { return t + panier[k] * CARTES[k].prix; }, 0);
   var badge = document.getElementById('cartCount');
   badge.textContent = count; badge.hidden = count === 0;
+  document.getElementById('cartSub').textContent = count ? count + (count > 1 ? ' cartes' : ' carte') : '';
   document.getElementById('cartItems').innerHTML = ids.map(function (k) {
     var c = CARTES[k];
-    return '<div class="cart-item" data-id="' + k + '"><div class="cart-thumb"></div><div>' +
-      '<div class="cart-name">Studio <i>' + c.s + '</i> · ' + c.h + ' heures</div>' +
-      '<div class="cart-unit">' + euros(c.prix) + ' · avec Ingénieur du son</div>' +
-      '<div class="cart-qty"><button type="button" data-q="-1" aria-label="Retirer une carte">−</button><span>' + panier[k] + '</span><button type="button" data-q="1" aria-label="Ajouter une carte">+</button></div>' +
-      '</div><div class="cart-right"><div class="cart-line">' + euros(panier[k] * c.prix) + '</div>' +
-      '<button type="button" class="cart-remove">Supprimer</button></div></div>';
+    return '<div class="cart-item" data-id="' + k + '"><div class="cart-thumb">' + miniCard(c) + '</div><div class="cart-info">' +
+      '<div class="cart-top"><div class="cart-name">Studio <i>' + c.s + '</i> · ' + c.h + ' heures</div><div class="cart-line">' + euros(panier[k] * c.prix) + '</div></div>' +
+      '<div class="cart-unit">' + euros(c.prix) + ' l\'unité · avec Ingénieur du son</div>' +
+      '<div class="cart-actions"><div class="cart-qty"><button type="button" data-q="-1" aria-label="Retirer une carte">−</button><span>' + panier[k] + '</span><button type="button" data-q="1" aria-label="Ajouter une carte">+</button></div>' +
+      '<button type="button" class="cart-remove">Retirer</button></div></div></div>';
   }).join('');
+  document.getElementById('cartItems').hidden = count === 0;
   document.getElementById('cartEmpty').hidden = count > 0;
   document.getElementById('cartFoot').hidden = count === 0;
   document.getElementById('cartTotal').textContent = euros(total);
+  document.getElementById('cartPay').textContent = 'Payer · ' + euros(total);
   document.getElementById('cartError').hidden = true;
 }
 document.querySelectorAll('[data-gift]').forEach(function (btn) {
@@ -85,7 +90,7 @@ document.getElementById('cartPay').addEventListener('click', function () {
     throw new Error(d && d.error);
   }).catch(function (e) {
     err.textContent = (e && e.message) || 'Le paiement n\'a pas pu être lancé. Réessayez ou appelez le 06 13 25 17 20.';
-    err.hidden = false; pay.disabled = false; pay.textContent = 'Payer';
+    err.hidden = false; pay.disabled = false; renderCart(); err.hidden = false;
   });
 });
 renderCart();
