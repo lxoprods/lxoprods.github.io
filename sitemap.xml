@@ -2,13 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://lacapsulestudio.com/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image><image:loc>https://lacapsulestudio.com/images/photo-12.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://lacapsulestudio.com/cartescadeaux/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <image:image><image:loc>https://lacapsulestudio.com/images/og-cartes-cadeaux.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://lacapsulestudio.com/studios/</loc>
+    <lastmod>2026-11-29</lastmod>
     <image:image><image:loc>https://lacapsulestudio.com/images/photo-01.jpg</image:loc></image:image>
     <image:image><image:loc>https://lacapsulestudio.com/images/photo-06.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://lacapsulestudio.com/cartescadeaux/</loc>
+    <loc>https://lacapsulestudio.com/tarifs/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://lacapsulestudio.com/contact/</loc>
     <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>

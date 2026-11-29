@@ -15,29 +15,14 @@ function smoothTo(id) {
   document.querySelector('.mobile-menu-btn').textContent = '☰';
 }
 
-// ===== NAV ACTIVE AU SCROLL =====
-var sections = document.querySelectorAll('section.page');
-var navLinks = document.querySelectorAll('.nav-links a');
-
-document.getElementById('nav-accueil').classList.add('active');
-
-var navObserver = new IntersectionObserver(function(entries) {
-  entries.forEach(function(e) {
-    if (e.isIntersecting) {
-      navLinks.forEach(function(a) { a.classList.remove('active'); });
-      var active = document.getElementById('nav-' + e.target.id);
-      if (active) active.classList.add('active');
-    }
-  });
-}, { threshold: 0.15, rootMargin: '-70px 0px -60% 0px' });
-
-sections.forEach(function(s) { navObserver.observe(s); });
+// L'onglet actif du menu est indiqué directement dans chaque page (classe « active »).
 
 // ===== GALERIES =====
 var galleryState = { a: 0, b: 0 };
 
 function goSlide(id, idx) {
   var slider = document.getElementById('gallery-' + id);
+  if (!slider) return;
   var slides = slider.querySelectorAll('.gallery-slide');
   var dots = document.querySelectorAll('#dots-' + id + ' .gallery-dot');
   slides[galleryState[id]].classList.remove('active');
@@ -54,8 +39,8 @@ function openGallery(id) {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
-setInterval(function() { slideGallery('a', 1); }, 4500);
-setInterval(function() { slideGallery('b', 1); }, 5200);
+if (document.getElementById('gallery-a')) setInterval(function() { slideGallery('a', 1); }, 4500);
+if (document.getElementById('gallery-b')) setInterval(function() { slideGallery('b', 1); }, 5200);
 
 // ===== SWIPE TACTILE GALERIES =====
 ['a','b'].forEach(function(id) {
@@ -110,7 +95,7 @@ function lbNav(dir) {
 
 document.addEventListener('keydown', function(e) {
   var lb = document.getElementById('lightbox');
-  if (!lb.classList.contains('open')) return;
+  if (!lb || !lb.classList.contains('open')) return;
   if (e.key === 'Escape') closeLightbox({ target: lb });
   if (e.key === 'ArrowLeft') lbNav(-1);
   if (e.key === 'ArrowRight') lbNav(1);
