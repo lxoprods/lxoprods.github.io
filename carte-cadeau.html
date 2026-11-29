@@ -31,6 +31,11 @@
   .gp-face { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin: 18px 0 10px; }
   .gp-face:first-child { margin-top: 0; }
   .gp-sheet { display: flex; flex-direction: column; gap: 28px; padding: 28px; background: #000; width: max-content; }
+  .gp-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+  .gp-tabs[hidden] { display: none; }
+  .gp-tab { background: #111; border: 1px solid #2a2a2a; color: rgba(255,255,255,0.7); padding: 10px 14px; font: 600 12px 'Inter', sans-serif; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; text-align: left; }
+  .gp-tab small { display: block; font-weight: 400; letter-spacing: 0.5px; text-transform: none; color: rgba(255,255,255,0.45); margin-top: 3px; }
+  .gp-tab.active { border-color: var(--orange); color: #fff; }
   .gp-btn-print { background: transparent; border: 1px solid rgba(255,255,255,0.35); margin-top: 12px; }
   .gp-btn-print:hover { background: rgba(255,255,255,0.06); border-color: #fff; }
   .gp-print { display: none; }
@@ -65,6 +70,7 @@
     <div>
       <h1>MERCI POUR<br>VOTRE <span>ACHAT</span></h1>
       <p class="gp-lead">Personnalisez votre carte cadeau, puis téléchargez-la pour l'envoyer par e-mail. Le bénéficiaire devra la présenter à son arrivée au studio.</p>
+      <div class="gp-tabs" id="gpTabs" hidden></div>
       <label for="gFrom">De la part de</label>
       <input id="gFrom" maxlength="32">
       <label for="gTo">Pour</label>
@@ -72,14 +78,16 @@
       <label for="gMsg">Message personnalisé</label>
       <textarea id="gMsg" maxlength="160"></textarea>
       <div class="gp-count"><span id="gCount">0</span>/160</div>
-      <button class="gp-btn" id="gDownload">Télécharger ma carte cadeau</button>
-      <button class="gp-btn gp-btn-print" id="gPrint">Imprimer la carte</button>
+      <button class="gp-btn" id="gDownload">Télécharger cette carte</button>
+      <button class="gp-btn gp-btn-print" id="gPrint">Imprimer cette carte</button>
       <p class="gp-note">Le téléchargement contient le recto et le verso de la carte. Pour l'offrir en main propre, imprimez-la : découpez, pliez au milieu, et la carte a son recto et son verso. Gardez bien cette image : c'est la preuve d'achat, à présenter à l'arrivée au studio. Vous recevez aussi le reçu de paiement par e-mail.<br><br>Réservation et questions : <a href="tel:+33613251720">06 13 25 17 20</a> · <a href="mailto:lacapsulestudio@gmail.com">lacapsulestudio@gmail.com</a></p>
     </div>
     <div class="gp-preview">
       <div class="gc-fluid" id="gpCardWrap"></div>
     </div>
   </div>
+
+  <div class="gp-invalid" id="gpLoading" hidden><p class="gp-lead">Récupération de votre commande…</p></div>
 
   <div class="gp-invalid" id="gpInvalid" hidden>
     <h1>CARTE <span>CADEAU</span></h1>

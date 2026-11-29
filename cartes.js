@@ -12,20 +12,83 @@ function showToast(msg, type) {
   setTimeout(function () { t.className = 'toast'; }, 3500);
 }
 
-// ===== CARTES CADEAUX =====
-// Liens de paiement Stripe (à remplir une fois le compte Stripe créé)
-var GIFT_LINKS = {
-  A2: 'https://buy.stripe.com/00wfZg1HF2oe8eK7cFao800',
-  A3: 'https://buy.stripe.com/3cI6oGdqn3si9iOaoRao801',
-  B2: 'https://buy.stripe.com/dRm3cufyvaUK2Uq8gJao802',
-  B3: 'https://buy.stripe.com/eVq4gy3PNd2SeD8aoRao803'
+// ===== PANIER DES CARTES CADEAUX =====
+var PANIER_API = 'https://capsule-panier.serveur-panier.workers.dev';
+var CARTES = {
+  A2: { s: 'A', h: '2', prix: 100 }, A3: { s: 'A', h: '3', prix: 150 },
+  B2: { s: 'B', h: '2', prix: 70 },  B3: { s: 'B', h: '3', prix: 105 }
 };
+var panier = (function () { try { return JSON.parse(localStorage.getItem('lcs-panier') || '{}') || {}; } catch (e) { return {}; } })();
+function savePanier() { try { localStorage.setItem('lcs-panier', JSON.stringify(panier)); } catch (e) {} }
+function euros(n) { return n.toLocaleString('fr-FR') + ' €'; }
 
+var cartDrawer = document.getElementById('cartDrawer'), cartOverlay = document.getElementById('cartOverlay');
+function openCart() {
+  cartOverlay.hidden = false; requestAnimationFrame(function () { cartOverlay.classList.add('show'); cartDrawer.classList.add('open'); });
+  cartDrawer.setAttribute('aria-hidden', 'false'); document.body.classList.add('cart-lock');
+}
+function closeCart() {
+  cartOverlay.classList.remove('show'); cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('cart-lock'); setTimeout(function () { cartOverlay.hidden = true; }, 350);
+}
+function renderCart() {
+  var ids = Object.keys(CARTES).filter(function (k) { return panier[k] > 0; });
+  var count = ids.reduce(function (t, k) { return t + panier[k]; }, 0);
+  var total = ids.reduce(function (t, k) { return t + panier[k] * CARTES[k].prix; }, 0);
+  var badge = document.getElementById('cartCount');
+  badge.textContent = count; badge.hidden = count === 0;
+  document.getElementById('cartItems').innerHTML = ids.map(function (k) {
+    var c = CARTES[k];
+    return '<div class="cart-item" data-id="' + k + '"><div class="cart-thumb"></div><div>' +
+      '<div class="cart-name">Studio <i>' + c.s + '</i> · ' + c.h + ' heures</div>' +
+      '<div class="cart-unit">' + euros(c.prix) + ' · avec Ingénieur du son</div>' +
+      '<div class="cart-qty"><button type="button" data-q="-1" aria-label="Retirer une carte">−</button><span>' + panier[k] + '</span><button type="button" data-q="1" aria-label="Ajouter une carte">+</button></div>' +
+      '</div><div class="cart-right"><div class="cart-line">' + euros(panier[k] * c.prix) + '</div>' +
+      '<button type="button" class="cart-remove">Supprimer</button></div></div>';
+  }).join('');
+  document.getElementById('cartEmpty').hidden = count > 0;
+  document.getElementById('cartFoot').hidden = count === 0;
+  document.getElementById('cartTotal').textContent = euros(total);
+  document.getElementById('cartError').hidden = true;
+}
 document.querySelectorAll('[data-gift]').forEach(function (btn) {
-  var url = GIFT_LINKS[btn.getAttribute('data-gift')];
-  if (url) { btn.href = url; }
-  else btn.addEventListener('click', function (e) { e.preventDefault(); showToast('Paiement en ligne bientôt disponible. Appelez-nous au 06 13 25 17 20.', 'success'); });
+  btn.addEventListener('click', function () {
+    var k = btn.getAttribute('data-gift');
+    panier[k] = Math.min(10, (panier[k] || 0) + 1); savePanier(); renderCart();
+    var badge = document.getElementById('cartCount'); badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
+    openCart();
+  });
 });
+document.getElementById('cartItems').addEventListener('click', function (e) {
+  var row = e.target.closest('.cart-item'); if (!row) return;
+  var k = row.getAttribute('data-id');
+  if (e.target.closest('.cart-remove')) panier[k] = 0;
+  var q = e.target.closest('[data-q]');
+  if (q) panier[k] = Math.max(0, Math.min(10, (panier[k] || 0) + Number(q.getAttribute('data-q'))));
+  if (!panier[k]) delete panier[k];
+  savePanier(); renderCart();
+});
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('cartClose').addEventListener('click', closeCart);
+cartOverlay.addEventListener('click', closeCart);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cartDrawer.classList.contains('open')) closeCart(); });
+document.getElementById('cartPay').addEventListener('click', function () {
+  var pay = this, err = document.getElementById('cartError');
+  var items = Object.keys(panier).filter(function (k) { return CARTES[k] && panier[k] > 0; }).map(function (k) { return { id: k, qty: panier[k] }; });
+  if (!items.length) return;
+  pay.disabled = true; pay.textContent = 'Redirection vers le paiement…'; err.hidden = true;
+  fetch(PANIER_API + '/checkout', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items: items, test: location.hostname === 'localhost' })
+  }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d && d.url) { location.href = d.url; return; }
+    throw new Error(d && d.error);
+  }).catch(function (e) {
+    err.textContent = (e && e.message) || 'Le paiement n\'a pas pu être lancé. Réessayez ou appelez le 06 13 25 17 20.';
+    err.hidden = false; pay.disabled = false; pay.textContent = 'Payer';
+  });
+});
+renderCart();
 
 // Neige légère dans la section cartes cadeaux
 (function () {
