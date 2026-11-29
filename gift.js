@@ -1,8 +1,13 @@
 // Page après paiement : personnalisation et téléchargement de la carte cadeau
 (function () {
   var FORMULES = { A2: ['A', '2'], A3: ['A', '3'], B2: ['B', '2'], B3: ['B', '3'] };
-  var FRONT = "<div class=\"gift-card gc-front\">\n            <img src=\"/images/logo-3d.png\" class=\"gc-front-logo\" alt=\"La Capsule Studio\">\n            <div class=\"gc-front-title\">Carte cadeau</div>\n            <div class=\"gc-front-line\"></div>\n          </div>";
-  var BACK = "<div class=\"gift-card gc-back\">\n            <div class=\"gc-head\"><img src=\"/images/logo-3d.png\" class=\"gc-logo\" alt=\"\"><div class=\"gc-kicker\">Carte cadeau</div></div>\n            <div class=\"gc-left\">\n              <div class=\"gc-studio\">STUDIO <span>{{S}}</span></div>\n              <div class=\"gc-duration\">{{H}} HEURES</div>\n              <div class=\"gc-sub\">Session d'enregistrement<br>avec Ingénieur du son</div>\n            </div>\n            <div class=\"gc-right\">\n              <div class=\"gc-field\"><span>De la part de</span><b class=\"gc-from\"></b></div>\n              <div class=\"gc-field\"><span>Pour</span><b class=\"gc-to\"></b></div>\n              <div><span class=\"gc-msg-label\">Message</span><div class=\"gc-msg\"><p class=\"gc-text\"></p></div></div>\n            </div>\n            <div class=\"gc-bottom\">\n              <div>Code <b>{{CODE}}</b></div>\n              <div>Achetée le <b class=\"gc-bought\">{{BOUGHT}}</b></div>\n              <div>Valable jusqu'au <b class=\"gc-valid\">{{VALID}}</b></div>\n            </div>\n            <div class=\"gc-legal\">Sur réservation · Non remboursable · Utilisable en une fois · À présenter à l'arrivée au studio · 06 13 25 17 20 · lacapsulestudio@gmail.com</div>\n          </div>";
+  var FRONT = "<div class=\"gift-card gc-front\">
+            <img src=\"/images/logo-3d.jpg\" class=\"gc-front-logo\" alt=\"La Capsule Studio\">
+            <div class=\"gc-front-name\"><span>STUDIO <i>{{S}}</i></span><span class=\"gc-dot\"></span><span class=\"gc-front-hours\">{{H}} HEURES</span></div>
+            <div class=\"gc-front-line\"></div>
+            <div class=\"gc-front-title\">Carte cadeau</div>
+          </div>";
+  var BACK = "<div class=\"gift-card gc-back\">\n            <div class=\"gc-head\"><img src=\"/images/logo-3d.jpg\" class=\"gc-logo\" alt=\"\"><div class=\"gc-kicker\">Carte cadeau</div></div>\n            <div class=\"gc-left\">\n              <div class=\"gc-studio\">STUDIO <span>{{S}}</span></div>\n              <div class=\"gc-duration\">{{H}} HEURES</div>\n              <div class=\"gc-sub\">Session d'enregistrement<br>avec Ingénieur du son</div>\n            </div>\n            <div class=\"gc-right\">\n              <div class=\"gc-field\"><span>De la part de</span><b class=\"gc-from\"></b></div>\n              <div class=\"gc-field\"><span>Pour</span><b class=\"gc-to\"></b></div>\n              <div><span class=\"gc-msg-label\">Message</span><div class=\"gc-msg\"><p class=\"gc-text\"></p></div></div>\n            </div>\n            <div class=\"gc-bottom\">\n              <div>Code <b>{{CODE}}</b></div>\n              <div>Achetée le <b class=\"gc-bought\">{{BOUGHT}}</b></div>\n              <div>Valable jusqu'au <b class=\"gc-valid\">{{VALID}}</b></div>\n            </div>\n            <div class=\"gc-legal\">Sur réservation · Non remboursable · Utilisable en une fois · À présenter à l'arrivée au studio · 06 13 25 17 20 · lacapsulestudio@gmail.com</div>\n          </div>";
   var params = new URLSearchParams(location.search);
   var f = (params.get('f') || '').toUpperCase();
   var ref = params.get('ref') || '';
@@ -20,8 +25,9 @@
 
   var wrap = document.getElementById('gpCardWrap');
   var exp = document.getElementById('gpExport');
-  wrap.innerHTML = '<p class="gp-face">Recto</p>' + FRONT + '<p class="gp-face">Verso</p>' + backHtml;
-  exp.innerHTML = '<div class="gp-sheet">' + FRONT + backHtml + '</div>';
+  var frontHtml = FRONT.replace('{{S}}', FORMULES[f][0]).replace('{{H}}', FORMULES[f][1]);
+  wrap.innerHTML = '<p class="gp-face">Recto</p>' + frontHtml + '<p class="gp-face">Verso</p>' + backHtml;
+  exp.innerHTML = '<div class="gp-sheet">' + frontHtml + backHtml + '</div>';
   form.hidden = false;
 
   var inFrom = document.getElementById('gFrom'), inTo = document.getElementById('gTo'), inMsg = document.getElementById('gMsg');

@@ -41,32 +41,30 @@ document.querySelectorAll('[data-gift]').forEach(function (btn) {
 
 // Retourner les cartes cadeaux au toucher / clavier
 function flipCard(el) {
-  if (el.classList.contains('flipped')) { el.classList.remove('flipped'); el.classList.add('unflipped'); }
-  else { el.classList.remove('unflipped'); el.classList.add('flipped'); }
+  if (window.matchMedia('(hover: hover)').matches) return; // à la souris : le survol suffit
+  el.classList.toggle('flipped');
 }
 document.querySelectorAll('.gift-flip').forEach(function (el) {
   el.addEventListener('click', function () { flipCard(el); });
   el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipCard(el); } });
 });
 
-// Dévoilement des cartes cadeaux : apparition (recto) puis retournement une à une
+// Apparition des cartes cadeaux, une à une (recto visible, verso au survol)
 (function () {
   var offers = Array.prototype.slice.call(document.querySelectorAll('.gift-offer'));
   if (!offers.length) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var next = 0, timers = [];
-  function show(o) { o.classList.remove('gift-pending'); o.querySelector('.gift-flip').classList.add('flipped'); }
-  if (reduce || !('IntersectionObserver' in window)) { offers.forEach(show); return; }
-  function schedule(o) {
-    var now = Date.now(), at = Math.max(now, next);
-    next = at + 450;
-    timers.push(setTimeout(function () { o.classList.remove('gift-pending'); }, at - now));
-    timers.push(setTimeout(function () { o.querySelector('.gift-flip').classList.add('flipped'); }, at - now + 1000));
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    offers.forEach(function (o) { o.classList.remove('gift-pending'); }); return;
   }
+  var next = 0;
   var io = new IntersectionObserver(function (entries) {
     entries.filter(function (e) { return e.isIntersecting; })
       .sort(function (a, b) { return offers.indexOf(a.target) - offers.indexOf(b.target); })
-      .forEach(function (e) { io.unobserve(e.target); schedule(e.target); });
-  }, { threshold: 0.35 });
+      .forEach(function (e) {
+        io.unobserve(e.target);
+        var now = Date.now(), at = Math.max(now, next); next = at + 220;
+        setTimeout(function () { e.target.classList.remove('gift-pending'); }, at - now);
+      });
+  }, { threshold: 0.15 });
   offers.forEach(function (o) { io.observe(o); });
 })();
