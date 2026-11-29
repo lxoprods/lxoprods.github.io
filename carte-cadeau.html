@@ -31,6 +31,22 @@
   .gp-face { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin: 18px 0 10px; }
   .gp-face:first-child { margin-top: 0; }
   .gp-sheet { display: flex; flex-direction: column; gap: 28px; padding: 28px; background: #000; width: max-content; }
+  .gp-btn-print { background: transparent; border: 1px solid rgba(255,255,255,0.35); margin-top: 12px; }
+  .gp-btn-print:hover { background: rgba(255,255,255,0.06); border-color: #fff; }
+  .gp-print { display: none; }
+  @page { size: A4 landscape; margin: 12mm; }
+  @media print {
+    html, body { background: #fff !important; }
+    body > *:not(.gp-print) { display: none !important; }
+    .gp-print { display: flex !important; flex-direction: column; align-items: center; justify-content: center; min-height: 180mm; color: #111; font-family: 'Inter', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .gp-print-row { display: flex; position: relative; outline: 0.2mm dashed #999; outline-offset: 0; }
+    .gp-print-row::after { content: ''; position: absolute; top: -6mm; bottom: -6mm; left: 50%; border-left: 0.2mm dashed #999; }
+    .gp-print .gift-card { font-size: 3mm; border-radius: 0; box-shadow: none; border: none; }
+    .gp-print-help { margin-top: 9mm; font-size: 3.2mm; color: #555; text-align: center; line-height: 1.6; }
+    .gp-print-help b { color: #111; }
+    .gp-print-labels { display: flex; width: 240mm; margin-bottom: 3mm; font-size: 2.6mm; letter-spacing: 0.4mm; text-transform: uppercase; color: #888; }
+    .gp-print-labels span { width: 50%; text-align: center; }
+  }
   .gp-export { position: fixed; left: -10000px; top: 0; }
   .gp-invalid { max-width: 620px; margin: 0 auto; text-align: center; }
   .gp-invalid a { display: inline-block; margin-top: 24px; }
@@ -50,14 +66,15 @@
       <h1>MERCI POUR<br>VOTRE <span>ACHAT</span></h1>
       <p class="gp-lead">Personnalisez votre carte cadeau, puis téléchargez-la pour l'envoyer par e-mail. Le bénéficiaire devra la présenter à son arrivée au studio.</p>
       <label for="gFrom">De la part de</label>
-      <input id="gFrom" maxlength="32" placeholder="Votre prénom">
+      <input id="gFrom" maxlength="32">
       <label for="gTo">Pour</label>
-      <input id="gTo" maxlength="32" placeholder="Le prénom du bénéficiaire">
+      <input id="gTo" maxlength="32">
       <label for="gMsg">Message personnalisé</label>
-      <textarea id="gMsg" maxlength="160" placeholder="Joyeux Noël ! Hâte d'écouter ton prochain son…"></textarea>
+      <textarea id="gMsg" maxlength="160"></textarea>
       <div class="gp-count"><span id="gCount">0</span>/160</div>
       <button class="gp-btn" id="gDownload">Télécharger ma carte cadeau</button>
-      <p class="gp-note">Le téléchargement contient le recto et le verso de la carte. Gardez bien cette image : c'est la preuve d'achat, à présenter à l'arrivée au studio. Vous recevez aussi le reçu de paiement par e-mail.<br><br>Réservation et questions : <a href="tel:+33613251720">06 13 25 17 20</a> · <a href="mailto:lacapsulestudio@gmail.com">lacapsulestudio@gmail.com</a></p>
+      <button class="gp-btn gp-btn-print" id="gPrint">Imprimer la carte</button>
+      <p class="gp-note">Le téléchargement contient le recto et le verso de la carte. Pour l'offrir en main propre, imprimez-la : découpez, pliez au milieu, et la carte a son recto et son verso. Gardez bien cette image : c'est la preuve d'achat, à présenter à l'arrivée au studio. Vous recevez aussi le reçu de paiement par e-mail.<br><br>Réservation et questions : <a href="tel:+33613251720">06 13 25 17 20</a> · <a href="mailto:lacapsulestudio@gmail.com">lacapsulestudio@gmail.com</a></p>
     </div>
     <div class="gp-preview">
       <div class="gc-fluid" id="gpCardWrap"></div>
@@ -72,6 +89,12 @@
 </main>
 
 <div class="gp-export" aria-hidden="true"><div id="gpExport"></div></div>
+
+<div class="gp-print" aria-hidden="true">
+  <div class="gp-print-labels"><span>Verso</span><span>Recto</span></div>
+  <div class="gp-print-row" id="gpPrint"></div>
+  <p class="gp-print-help"><b>Découpez</b> en suivant le pointillé extérieur, puis <b>pliez</b> la carte en deux sur la ligne du milieu, image vers l'extérieur.<br>La Capsule Studio · 06 13 25 17 20 · lacapsulestudio@gmail.com</p>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="gift.js"></script>
