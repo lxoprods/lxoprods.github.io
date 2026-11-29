@@ -42,6 +42,7 @@
     <li><a href="/cartescadeaux/" id="nav-cartes-cadeaux" class="nav-gift active">CARTES CADEAUX</a></li>
   </ul>
   <div class="nav-right">
+    <button type="button" class="cart-btn" id="cartBtn" aria-label="Ouvrir le panier"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" id="cartCount" hidden>0</span></button>
     <a class="btn-reserve" href="/#reservation">RÉSERVER</a>
     <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
   </div>
@@ -96,7 +97,7 @@
         </div>
         <div class="gift-offer-foot">
           <div class="gift-offer-price">100 €<small>2 h de studio avec Ingénieur du son</small></div>
-          <a class="btn-gift" href="#" data-gift="A2">Offrir</a>
+          <button type="button" class="btn-gift" data-gift="A2">Ajouter au panier</button>
         </div>
       </div>
       <div class="gift-offer gift-pending">
@@ -131,7 +132,7 @@
         </div>
         <div class="gift-offer-foot">
           <div class="gift-offer-price">150 €<small>3 h de studio avec Ingénieur du son</small></div>
-          <a class="btn-gift" href="#" data-gift="A3">Offrir</a>
+          <button type="button" class="btn-gift" data-gift="A3">Ajouter au panier</button>
         </div>
       </div>
       </div>
@@ -171,7 +172,7 @@
         </div>
         <div class="gift-offer-foot">
           <div class="gift-offer-price">70 €<small>2 h de studio avec Ingénieur du son</small></div>
-          <a class="btn-gift" href="#" data-gift="B2">Offrir</a>
+          <button type="button" class="btn-gift" data-gift="B2">Ajouter au panier</button>
         </div>
       </div>
       <div class="gift-offer gift-pending">
@@ -206,7 +207,7 @@
         </div>
         <div class="gift-offer-foot">
           <div class="gift-offer-price">105 €<small>3 h de studio avec Ingénieur du son</small></div>
-          <a class="btn-gift" href="#" data-gift="B3">Offrir</a>
+          <button type="button" class="btn-gift" data-gift="B3">Ajouter au panier</button>
         </div>
       </div>
       </div>
@@ -246,6 +247,23 @@
 </footer>
 
 <div class="toast" id="toast"></div>
+
+<div class="cart-overlay" id="cartOverlay" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Panier" aria-hidden="true">
+  <div class="cart-head">
+    <h2>VOTRE <span>PANIER</span></h2>
+    <button type="button" class="cart-close" id="cartClose" aria-label="Fermer le panier">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-empty" id="cartEmpty">Votre panier est vide.</div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="cart-total"><span>Total</span><b id="cartTotal">0 €</b></div>
+    <button type="button" class="cart-pay" id="cartPay">Payer</button>
+    <p class="cart-safe">Paiement sécurisé par Stripe · Cartes valables 1 an</p>
+    <p class="cart-error" id="cartError" hidden></p>
+  </div>
+</aside>
+
 
 <script src="/cartes.js"></script>
 </body>
