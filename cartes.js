@@ -14,11 +14,16 @@ function showToast(msg, type) {
 
 // ===== CARTES CADEAUX =====
 // Liens de paiement Stripe (à remplir une fois le compte Stripe créé)
-var GIFT_LINKS = { A2: '', A3: '', B2: '', B3: '' };
+var GIFT_LINKS = {
+  A2: 'https://buy.stripe.com/00wfZg1HF2oe8eK7cFao800',
+  A3: 'https://buy.stripe.com/3cI6oGdqn3si9iOaoRao801',
+  B2: 'https://buy.stripe.com/dRm3cufyvaUK2Uq8gJao802',
+  B3: 'https://buy.stripe.com/eVq4gy3PNd2SeD8aoRao803'
+};
 
 document.querySelectorAll('[data-gift]').forEach(function (btn) {
   var url = GIFT_LINKS[btn.getAttribute('data-gift')];
-  if (url) { btn.href = url; btn.target = '_blank'; btn.rel = 'noopener'; }
+  if (url) { btn.href = url; }
   else btn.addEventListener('click', function (e) { e.preventDefault(); showToast('Paiement en ligne bientôt disponible. Appelez-nous au 06 13 25 17 20.', 'success'); });
 });
 
