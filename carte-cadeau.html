@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Votre carte cadeau – La Capsule Studio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .gp { min-height: 100vh; padding: 110px 40px 60px; background: radial-gradient(ellipse at 50% 0%, rgba(200,90,0,0.16), transparent 60%), #0a0a0a; }
+  .gp-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 360px 1fr; gap: 48px; align-items: start; }
+  .gp h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(44px, 6vw, 72px); line-height: 0.9; margin-bottom: 14px; }
+  .gp h1 span { color: var(--orange); }
+  .gp-lead { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.7); margin-bottom: 28px; }
+  .gp label { display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); font-weight: 600; margin: 18px 0 8px; }
+  .gp input, .gp textarea { width: 100%; background: #111; border: 1px solid #2a2a2a; color: #fff; padding: 13px 14px; font: 15px 'Inter', sans-serif; border-radius: 0; outline: none; }
+  .gp input:focus, .gp textarea:focus { border-color: var(--orange); }
+  .gp textarea { min-height: 110px; resize: vertical; }
+  .gp-count { font-size: 11px; color: rgba(255,255,255,0.4); text-align: right; margin-top: 4px; }
+  .gp-btn { width: 100%; margin-top: 24px; background: var(--orange); color: #fff; border: none; padding: 16px; font: 600 13px 'Inter', sans-serif; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+  .gp-btn:hover { background: var(--orange-light); }
+  .gp-btn:disabled { opacity: 0.6; cursor: wait; }
+  .gp-note { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.55); margin-top: 16px; }
+  .gp-preview { position: sticky; top: 100px; }
+  .gp-preview-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 12px; }
+  .gp-note a, .gp-lead a { color: #fff; }
+  .gp-face { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin: 18px 0 10px; }
+  .gp-face:first-child { margin-top: 0; }
+  .gp-sheet { display: flex; flex-direction: column; gap: 28px; padding: 28px; background: #000; width: max-content; }
+  .gp-export { position: fixed; left: -10000px; top: 0; }
+  .gp-invalid { max-width: 620px; margin: 0 auto; text-align: center; }
+  .gp-invalid a { display: inline-block; margin-top: 24px; }
+  @media (max-width: 900px) { .gp { padding: 90px 20px 50px; } .gp-inner { grid-template-columns: 1fr; gap: 28px; } .gp-preview { position: static; order: -1; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/"><img src="images/logo.png" class="logo-icon" alt="La Capsule Studio"></a>
+  <div class="nav-right"><a class="btn-reserve" href="/#contact">CONTACT</a></div>
+</nav>
+
+<main class="gp">
+  <div class="gp-inner" id="gpForm" hidden>
+    <div>
+      <h1>MERCI POUR<br>VOTRE <span>ACHAT</span></h1>
+      <p class="gp-lead">Personnalisez votre carte cadeau, puis téléchargez-la pour l'envoyer par e-mail. Le bénéficiaire devra la présenter à son arrivée au studio.</p>
+      <label for="gFrom">De la part de</label>
+      <input id="gFrom" maxlength="32" placeholder="Votre prénom">
+      <label for="gTo">Pour</label>
+      <input id="gTo" maxlength="32" placeholder="Le prénom du bénéficiaire">
+      <label for="gMsg">Message personnalisé</label>
+      <textarea id="gMsg" maxlength="160" placeholder="Joyeux Noël ! Hâte d'écouter ton prochain son…"></textarea>
+      <div class="gp-count"><span id="gCount">0</span>/160</div>
+      <button class="gp-btn" id="gDownload">Télécharger ma carte cadeau</button>
+      <p class="gp-note">Le téléchargement contient le recto et le verso de la carte. Gardez bien cette image : c'est la preuve d'achat, à présenter à l'arrivée au studio. Vous recevez aussi le reçu de paiement par e-mail.<br><br>Réservation et questions : <a href="tel:+33613251720">06 13 25 17 20</a> · <a href="mailto:lacapsulestudio@gmail.com">lacapsulestudio@gmail.com</a></p>
+    </div>
+    <div class="gp-preview">
+      <div class="gc-fluid" id="gpCardWrap"></div>
+    </div>
+  </div>
+
+  <div class="gp-invalid" id="gpInvalid" hidden>
+    <h1>CARTE <span>CADEAU</span></h1>
+    <p class="gp-lead">Cette page s'affiche juste après l'achat d'une carte cadeau. Si vous venez de payer et que vous voyez ce message, contactez-nous au <a href="tel:+33613251720">06 13 25 17 20</a> ou à <a href="mailto:lacapsulestudio@gmail.com">lacapsulestudio@gmail.com</a> : on vous envoie votre carte.</p>
+    <a class="btn-gift" href="/cartescadeaux/">Voir les cartes cadeaux</a>
+  </div>
+</main>
+
+<div class="gp-export" aria-hidden="true"><div id="gpExport"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="gift.js"></script>
+</body>
+</html>

@@ -7,4 +7,8 @@
     <image:image><image:loc>https://lacapsulestudio.com/images/photo-01.jpg</image:loc></image:image>
     <image:image><image:loc>https://lacapsulestudio.com/images/photo-06.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://lacapsulestudio.com/cartescadeaux/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
 </urlset>
