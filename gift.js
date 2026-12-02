@@ -108,10 +108,27 @@
       (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
         return html2canvas(sheet, { scale: 2, backgroundColor: '#000000', useCORS: true });
       }).then(function (canvas) {
-        var a = document.createElement('a');
-        a.download = 'carte-cadeau-la-capsule-studio-' + cards[cur].code + '.png';
-        a.href = canvas.toDataURL('image/png');
-        document.body.appendChild(a); a.click(); a.remove();
+        var name = 'carte-cadeau-la-capsule-studio-' + cards[cur].code + '.png';
+        var dataUrl = canvas.toDataURL('image/png');
+        var mobile = /iP(hone|ad|od)|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+        if (!mobile) {
+          var a = document.createElement('a');
+          a.download = name; a.href = dataUrl;
+          document.body.appendChild(a); a.click(); a.remove();
+          return;
+        }
+        // iPhone / mobile : on affiche la carte avec un bouton Enregistrer / Partager
+        return new Promise(function (res) { canvas.toBlob(res, 'image/png'); }).then(function (blob) {
+          var file = blob ? new File([blob], name, { type: 'image/png' }) : null;
+          var box = document.getElementById('gpDl');
+          document.getElementById('gpDlImg').src = dataUrl;
+          var share = document.getElementById('gpDlShare');
+          var canShare = file && navigator.canShare && navigator.canShare({ files: [file] });
+          share.hidden = !canShare;
+          share.onclick = function () { navigator.share({ files: [file], title: 'Carte cadeau – La Capsule Studio' }).catch(function () {}); };
+          document.getElementById('gpDlClose').onclick = function () { box.hidden = true; };
+          box.hidden = false;
+        });
       }).catch(function () {
         alert('Le téléchargement a échoué. Faites une capture d\'écran de la carte ou contactez-nous : 06 13 25 17 20 · lacapsulestudio@gmail.com.');
       }).then(function () { btn.disabled = false; btn.textContent = label; });
