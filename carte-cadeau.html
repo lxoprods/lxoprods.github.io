@@ -39,19 +39,29 @@
   .gp-btn-print { background: transparent; border: 1px solid rgba(255,255,255,0.35); margin-top: 12px; }
   .gp-btn-print:hover { background: rgba(255,255,255,0.06); border-color: #fff; }
   .gp-print { display: none; }
-  @page { size: A4 landscape; margin: 12mm; }
+  @page { margin: 10mm; }
   @media print {
     html, body { background: #fff !important; }
     body > *:not(.gp-print) { display: none !important; }
-    .gp-print { display: flex !important; flex-direction: column; align-items: center; justify-content: center; min-height: 180mm; color: #111; font-family: 'Inter', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .gp-print { display: flex !important; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 20mm; color: #111; font-family: 'Inter', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .gp-print-row { display: flex; position: relative; outline: 0.2mm dashed #999; outline-offset: 0; }
     .gp-print-row::after { content: ''; position: absolute; top: -6mm; bottom: -6mm; left: 50%; border-left: 0.2mm dashed #999; }
-    .gp-print .gift-card { font-size: 3mm; border-radius: 0; box-shadow: none; border: none; }
+    .gp-print .gift-card { font-size: 2.25mm; border-radius: 0; box-shadow: none; border: none; flex: none; }
+    .gp-print .gc-back { background: #070709 !important; }
     .gp-print-help { margin-top: 9mm; font-size: 3.2mm; color: #555; text-align: center; line-height: 1.6; }
     .gp-print-help b { color: #111; }
-    .gp-print-labels { display: flex; width: 240mm; margin-bottom: 3mm; font-size: 2.6mm; letter-spacing: 0.4mm; text-transform: uppercase; color: #888; }
+    .gp-print-labels { display: flex; width: 180mm; margin-bottom: 3mm; font-size: 2.6mm; letter-spacing: 0.4mm; text-transform: uppercase; color: #888; }
     .gp-print-labels span { width: 50%; text-align: center; }
   }
+  .gp-dl { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.97); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; }
+  .gp-dl[hidden] { display: none; }
+  .gp-dl img { max-width: 100%; max-height: 62vh; width: auto; height: auto; border: 1px solid #222; -webkit-touch-callout: default; }
+  .gp-dl p { color: rgba(255,255,255,0.75); font-size: 14px; line-height: 1.6; text-align: center; max-width: 420px; }
+  .gp-dl .gp-btn { margin-top: 0; max-width: 420px; }
+  .gp-dl .gp-btn-print { margin-top: 0; }
+  .gp-support { border-top: 1px solid rgba(255,255,255,0.08); padding: 28px 20px 40px; text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); letter-spacing: 0.02em; }
+  .gp-support a { color: rgba(255,255,255,0.85); text-decoration: none; border-bottom: 1px solid rgba(200,90,0,0.6); }
+  .gp-support a:hover { color: #fff; }
   .gp-export { position: fixed; left: -10000px; top: 0; }
   .gp-invalid { max-width: 620px; margin: 0 auto; text-align: center; }
   .gp-invalid a { display: inline-block; margin-top: 24px; }
@@ -96,7 +106,16 @@
   </div>
 </main>
 
+<p class="gp-support">Un problème avec votre commande ? Contactez-nous : <a href="mailto:lacapsulestudio@gmail.com">lacapsulestudio@gmail.com</a></p>
+
 <div class="gp-export" aria-hidden="true"><div id="gpExport"></div></div>
+
+<div class="gp-dl" id="gpDl" hidden>
+  <img id="gpDlImg" alt="Votre carte cadeau">
+  <p>Pour l'enregistrer : touchez « Enregistrer / Partager », ou restez appuyé sur l'image puis « Ajouter à Photos ».</p>
+  <button class="gp-btn" id="gpDlShare" type="button">Enregistrer / Partager</button>
+  <button class="gp-btn gp-btn-print" id="gpDlClose" type="button">Fermer</button>
+</div>
 
 <div class="gp-print" aria-hidden="true">
   <div class="gp-print-labels"><span>Verso</span><span>Recto</span></div>
@@ -105,6 +124,6 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="gift.js?v=20261129"></script>
+<script src="gift.js?v=20261202"></script>
 </body>
 </html>
