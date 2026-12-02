@@ -94,6 +94,13 @@ document.getElementById('cartPay').addEventListener('click', function () {
   });
 });
 renderCart();
+// Retour arrière (depuis Stripe ou après un achat) : on relit le panier et on débloque le bouton
+window.addEventListener('pageshow', function (e) {
+  if (!e.persisted) return;
+  try { panier = JSON.parse(localStorage.getItem('lcs-panier') || '{}') || {}; } catch (er) { panier = {}; }
+  document.getElementById('cartPay').disabled = false;
+  renderCart();
+});
 
 // Neige légère dans la section cartes cadeaux
 (function () {
